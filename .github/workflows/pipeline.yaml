@@ -1,10 +1,14 @@
 on:
-   push:
+  push:
     branches:
-        - main 
+      - main
+  pull:
+    branches:
+      - main
+   
 
 jobs:
-    demo-pipeline:
+    job1:
         runs-on: ubuntu-latest
         steps:
             - name: checkout code
@@ -16,6 +20,7 @@ jobs:
             - name: list files
               run: ls -la
     job2:
+        needs: job1
         runs-on: ubuntu-latest
         steps:
            - name: print message job2
